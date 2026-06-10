@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Raissa ❤️</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI,sans-serif}
+body{
+background:linear-gradient(to bottom,#0b1026,#1b1f3b,#2d1b4e);
+color:white;overflow-x:hidden
+}
+#stars,#stars2,#stars3{position:fixed;inset:0;pointer-events:none}
+#stars{background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),radial-gradient(2px 2px at 140px 90px,#fff,transparent),radial-gradient(2px 2px at 240px 160px,#fff,transparent);background-size:300px 300px;animation:move 60s linear infinite}
+#stars2{background-image:radial-gradient(2px 2px at 50px 160px,#fff,transparent),radial-gradient(2px 2px at 180px 60px,#fff,transparent);background-size:400px 400px;opacity:.6;animation:move 100s linear infinite}
+#stars3{background-image:radial-gradient(3px 3px at 120px 100px,#fff,transparent),radial-gradient(3px 3px at 300px 250px,#fff,transparent);background-size:500px 500px;opacity:.4;animation:move 150s linear infinite}
+@keyframes move{from{transform:translateY(0)}to{transform:translateY(-1000px)}}
+.moon{position:fixed;top:40px;right:40px;width:100px;height:100px;border-radius:50%;background:#fff8dc;box-shadow:0 0 40px #fff}
+.hero,.section{position:relative;z-index:2}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px}
+h1{font-size:4rem;animation:pulse 2s infinite}
+@keyframes pulse{50%{transform:scale(1.1)}}
+.section{max-width:1000px;margin:auto;padding:60px 20px}
+.card{background:rgba(255,255,255,.12);backdrop-filter:blur(10px);padding:25px;border-radius:20px;margin:15px 0}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.gallery img{width:100%;height:280px;object-fit:cover;border-radius:20px}
+button{padding:16px 28px;border:none;border-radius:40px;color:#ff4d6d;background:#fff;cursor:pointer}
+.counter{text-align:center;font-size:2rem}
+.heart{position:fixed;pointer-events:none;font-size:22px;animation:fall linear forwards}
+@keyframes fall{from{transform:translateY(-50px)}to{transform:translateY(110vh);opacity:0}}
+#mensagem,#final{display:none}
+</style>
+</head>
+<body>
+<div id="stars"></div><div id="stars2"></div><div id="stars3"></div><div class="moon"></div>
+
+<section class="hero">
+<h1>❤️ Raissa ❤️</h1>
+<p>Desde 10/12/2025. Sempre foi e continuará sendo nós dois.</p><br>
+<button onclick="mostrarMensagem()">Clique Aqui ❤️</button>
+<div id="mensagem"><br><h2>Eu te amo, Raissa ❤️</h2></div>
+</section>
+
+<section class="section">
+<div class="card"><h2>🌹 Quem Você É Para Mim</h2><br>Você tornou minha vida mais feliz, leve e especial.</div>
+</section>
+
+<section class="section">
+<h2 style="text-align:center">⏳ Nosso Tempo Juntos</h2><br>
+<div class="counter" id="contador"></div>
+</section>
+
+<section class="section">
+<h2 style="text-align:center">📸 Nossas Fotos</h2><br>
+<div class="gallery">
+<img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800">
+<img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=800">
+<img src="https://images.unsplash.com/photo-1516589091380-5d8e87df6999?w=800">
+</div>
+</section>
+
+<section class="section">
+<div class="card">
+<h2>💌 Carta Para Você</h2><br>
+Raissa, obrigado por cada abraço, cada conversa e cada sorriso.
+Sempre foi e continuará sendo nós dois. ❤️<br><br>
+Com amor, Nelson ❤️
+</div>
+</section>
+
+<section class="section" style="text-align:center">
+<button onclick="surpresaFinal()">Uma Pergunta ❤️</button>
+<div id="final"><h2><br>❤️ Quero continuar escrevendo nossa história com você ❤️</h2></div>
+</section>
+
+<script>
+function mostrarMensagem(){document.getElementById('mensagem').style.display='block';}
+function surpresaFinal(){document.getElementById('final').style.display='block';for(let i=0;i<120;i++)setTimeout(criarCoracao,i*50);}
+function criarCoracao(){
+const e=['❤️','💕','💖','🌹'];const h=document.createElement('div');
+h.className='heart';h.innerHTML=e[Math.floor(Math.random()*e.length)];
+h.style.left=Math.random()*100+'vw';h.style.animationDuration=(Math.random()*5+5)+'s';
+document.body.appendChild(h);setTimeout(()=>h.remove(),10000);
+}
+setInterval(criarCoracao,300);
+document.addEventListener('mousemove',ev=>{
+const h=document.createElement('div');h.innerHTML='❤️';
+h.style.position='fixed';h.style.left=ev.clientX+'px';h.style.top=ev.clientY+'px';
+document.body.appendChild(h);
+h.animate([{transform:'translateY(0)',opacity:1},{transform:'translateY(-50px)',opacity:0}],{duration:1000});
+setTimeout(()=>h.remove(),1000);
+});
+const inicio=new Date('2025-12-10');
+function atualizar(){
+const d=new Date()-inicio;
+const dias=Math.floor(d/86400000);
+document.getElementById('contador').innerHTML=dias+' dias de amor ❤️';
+}
+setInterval(atualizar,1000);atualizar();
+</script>
+</body>
+</html>
